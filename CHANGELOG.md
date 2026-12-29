@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.3.1
+
+- Fix types
+
 ## 4.3.0
 
 - Add injectClient option to use a custom UI ([#20](https://github.com/ArnaudBarre/vite-plugin-react-click-to-component/pull/20))

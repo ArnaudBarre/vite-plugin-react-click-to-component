@@ -39,12 +39,8 @@ await Promise.all([
 ]).then(() => {
   execSync("cp LICENSE README.md dist/");
 
-  writeFileSync(
-    "dist/index.d.ts",
-    `import { PluginOption } from "vite";
-export declare const reactClickToComponent: () => PluginOption;
-`,
-  );
+  // Build types from src/index.ts
+  execSync("bun tsrs -p tsconfig.build.json", { stdio: "inherit" });
   writeFileSync("dist/client.d.ts", "export {};\n");
 
   writeFileSync(

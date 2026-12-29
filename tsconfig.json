@@ -19,8 +19,6 @@
     /* Linting */
     "noFallthroughCasesInSwitch": true,
     "useUnknownInCatchVariables": true,
-    "noPropertyAccessFromIndexSignature": true,
-
-    "plugins": [{ "name": "tsl/plugin" }]
+    "noPropertyAccessFromIndexSignature": true
   }
 }

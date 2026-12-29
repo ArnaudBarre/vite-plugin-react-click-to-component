@@ -93,13 +93,9 @@ window.addEventListener("contextmenu", (event) => {
     menuElement.style.maxHeight = `${rect.top - 16}px`;
   } else {
     const bottomVisible = rect.bottom < window.innerHeight;
-    menuElement.style.bottom = `${
-      bottomVisible ? window.innerHeight - rect.bottom : 0
-    }px`;
+    menuElement.style.bottom = `${bottomVisible ? window.innerHeight - rect.bottom : 0}px`;
     menuElement.style.top = "";
-    menuElement.style.maxHeight = `${
-      (bottomVisible ? rect.bottom : window.innerHeight) - 16
-    }px`;
+    menuElement.style.maxHeight = `${(bottomVisible ? rect.bottom : window.innerHeight) - 16}px`;
   }
   if (rect.left < window.innerWidth / 2) {
     menuElement.style.left = `${rect.left}px`;
@@ -205,7 +201,8 @@ type Fiber = {
   _debugInfo?: Source; // Injected by React jsxDev patch for React 19
   _debugOwner?: Fiber;
   type:
-    string | { displayName?: string; name?: string; render?: () => unknown };
+    | string
+    | { displayName?: string; name?: string; render?: () => unknown };
 };
 
 const getReactInstanceForElement = (element: Element): Fiber | undefined => {
@@ -216,7 +213,7 @@ const getReactInstanceForElement = (element: Element): Fiber | undefined => {
     for (const renderer of renderers.values()) {
       try {
         const fiber = renderer.findFiberByHostInstance(element);
-        // tsl-ignore core/strictBooleanExpressions
+        // oxlint-disable typescript/strict-boolean-expressions
         if (fiber) return fiber;
       } catch {
         // If React is mid-render, references to previous nodes may disappear during the click events

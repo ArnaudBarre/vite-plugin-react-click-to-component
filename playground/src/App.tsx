@@ -1,5 +1,5 @@
-import reactLogo from "./react.svg";
 import { Button } from "./Button.tsx";
+import reactLogo from "./react.svg";
 import "./App.css";
 
 export const App = () => (

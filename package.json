@@ -1,35 +1,30 @@
 {
   "name": "vite-plugin-react-click-to-component",
-  "type": "module",
   "version": "4.3.0",
   "private": true,
   "license": "MIT",
+  "type": "module",
   "scripts": {
     "postinstall": "cd playground && bun i",
     "dev": "scripts/bundle.ts --dev",
     "build": "scripts/bundle.ts",
-    "tsc": "tsl",
-    "lint": "eslint --max-warnings 0",
-    "format": "bun format-ci --write",
-    "format-ci": "prettier --ignore-path=.gitignore --check '**/*.{ts,tsx,html,css,json,md,yml}'",
-    "check": "bun dedupe --check && tsl && bun run build && bun lint && bun format-ci && cd playground && tsc && bun lint && cd ../dist && bun publint"
+    "lint": "oxlint --type-check",
+    "format": "oxfmt",
+    "check": "bun dedupe --check && bun run build && bun lint && bun format --check && bun tsl --lint-only && cd dist && bun publint"
   },
-  "prettier": {
-    "experimentalOperatorPosition": "start"
+  "devDependencies": {
+    "@arnaud-barre/oxlint-config": "^1.1.1",
+    "@arnaud-barre/tsl-config": "^0.4.0",
+    "@types/node": "^24.19.5",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "publint": "^0.3.25",
+    "tsl": "^2.0.0-alpha.1",
+    "typescript": "npm:tsrs@^7.1.0",
+    "vite": "^8.3.8"
   },
   "peerDependencies": {
     "react": "^18.3.1 || ^19.0.0",
     "vite": "^7 || ^8"
-  },
-  "devDependencies": {
-    "@arnaud-barre/eslint-config": "^7.1.0",
-    "@arnaud-barre/tsl-config": "^0.1.5",
-    "@types/node": "^24.19.2",
-    "eslint": "^10.15.0",
-    "prettier": "^3.10.1",
-    "publint": "^0.3.25",
-    "tsl": "^1.0.30",
-    "typescript": "~6.0.3",
-    "vite": "^8.3.8"
   }
 }

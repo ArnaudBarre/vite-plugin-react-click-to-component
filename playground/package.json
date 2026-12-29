@@ -1,20 +1,19 @@
 {
   "name": "playground",
-  "type": "module",
   "private": true,
+  "type": "module",
   "scripts": {
     "postinstall": "rm -rf node_modules/vite",
     "dev": "vite",
-    "build": "vite build",
-    "lint": "eslint --max-warnings 0"
+    "build": "vite build"
   },
   "dependencies": {
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/react-dom": "^19.2.0",
-    "@vitejs/plugin-react": "^6.0.5",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
     "vite-plugin-restart": "^2.0.0"
   }
 }

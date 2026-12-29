@@ -13,8 +13,8 @@ npm i -D vite-plugin-react-click-to-component
 In your Vite config:
 
 ```ts
-import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react"; // or @vitejs/plugin-react-swc
+import { defineConfig } from "vite";
 import { reactClickToComponent } from "vite-plugin-react-click-to-component";
 
 export default defineConfig({

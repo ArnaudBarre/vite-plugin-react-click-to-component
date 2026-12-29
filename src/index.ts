@@ -57,7 +57,7 @@ export const reactClickToComponent = ({
         );
         newCode = newCode.replaceAll(
           /(\w+)?,\s*debugStack,\s*debugTask/gu,
-          (m, previousArg) => {
+          (m, previousArg: any) => {
             if (previousArg === "source") return m;
             return m.replace("debugTask", "debugTask, source");
           },
